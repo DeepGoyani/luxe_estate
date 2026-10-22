@@ -3,6 +3,27 @@ const cors = require('cors');
 const { MongoClient } = require('mongodb');
 const axios = require('axios');
 
+// ── Keep-alive: prevents free-tier cold starts (Render spins down after ~15 min) ──
+const SELF_PING_INTERVAL_MS = 14 * 60 * 1000; // ping every 14 minutes
+let keepAliveTimer = null;
+
+function startKeepAlive(port) {
+  const selfUrl = process.env.RENDER_EXTERNAL_URL
+    ? `${process.env.RENDER_EXTERNAL_URL}/api/health`
+    : `http://localhost:${port}/api/health`;
+
+  keepAliveTimer = setInterval(async () => {
+    try {
+      await axios.get(selfUrl, { timeout: 10000 });
+      console.log(`[keep-alive] Pinged ${selfUrl} at ${new Date().toISOString()}`);
+    } catch (err) {
+      console.warn(`[keep-alive] Ping failed: ${err.message}`);
+    }
+  }, SELF_PING_INTERVAL_MS);
+
+  console.log(`[keep-alive] Self-ping started → ${selfUrl} every ${SELF_PING_INTERVAL_MS / 60000} min`);
+}
+
 const app = express();
 const PORT = process.env.PORT || 3000;
 
@@ -96,6 +117,9 @@ async function main() {
       console.log('- Admin: /api/admin/*');
       console.log('- Conversion rates: /api/conversion-rates');
       console.log('- Health check: /api/health');
+
+      // Start self-ping keep-alive after server is ready
+      startKeepAlive(PORT);
     });
 
   } catch (err) {
@@ -107,12 +131,14 @@ async function main() {
 // Graceful shutdown
 process.on('SIGINT', async () => {
   console.log('\nShutting down server...');
+  if (keepAliveTimer) clearInterval(keepAliveTimer);
   await client.close();
   process.exit(0);
 });
 
 process.on('SIGTERM', async () => {
   console.log('\nShutting down server...');
+  if (keepAliveTimer) clearInterval(keepAliveTimer);
   await client.close();
   process.exit(0);
 });

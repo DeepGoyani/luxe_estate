@@ -1,0 +1,213 @@
+/* ============================================================
+   WakeupScreen.css — Premium animated cold-start splash screen
+   ============================================================ */
+
+.wakeup-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at 30% 30%, #1a1408 0%, #0d0b07 60%, #060503 100%);
+  overflow: hidden;
+}
+
+/* ── Animated background orbs ── */
+.wakeup-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: wakeup-orb-float 8s ease-in-out infinite;
+}
+
+.wakeup-orb--1 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, #c9a84c 0%, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.wakeup-orb--2 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, #8b5e1a 0%, transparent 70%);
+  bottom: -100px;
+  right: -80px;
+  animation-delay: -3s;
+}
+
+.wakeup-orb--3 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, #d4af37 0%, transparent 70%);
+  top: 60%;
+  left: 40%;
+  animation-delay: -5s;
+  opacity: 0.2;
+}
+
+@keyframes wakeup-orb-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50%       { transform: translateY(-30px) scale(1.05); }
+}
+
+/* ── Content wrapper ── */
+.wakeup-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 40px 32px;
+  text-align: center;
+  animation: wakeup-fade-in 0.8s ease both;
+}
+
+@keyframes wakeup-fade-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Brand ── */
+.wakeup-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.wakeup-brand-crest {
+  font-size: 2.2rem;
+  color: #c9a84c;
+  animation: wakeup-pulse 2s ease-in-out infinite;
+  display: block;
+}
+
+@keyframes wakeup-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.6; transform: scale(0.9); }
+}
+
+.wakeup-brand-name {
+  font-family: 'Playfair Display', 'Georgia', serif;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: #f5e6c0;
+  margin: 0;
+  text-shadow: 0 0 40px rgba(201, 168, 76, 0.4);
+}
+
+.wakeup-brand-tagline {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  color: #9a7d3a;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* ── Spinner ── */
+.wakeup-spinner-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 4px 0;
+}
+
+.wakeup-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid transparent;
+}
+
+.wakeup-ring--outer {
+  inset: 0;
+  border-top-color: #c9a84c;
+  border-right-color: rgba(201, 168, 76, 0.3);
+  animation: wakeup-spin 1.4s linear infinite;
+}
+
+.wakeup-ring--inner {
+  inset: 14px;
+  border-bottom-color: #d4af37;
+  border-left-color: rgba(212, 175, 55, 0.3);
+  animation: wakeup-spin 1.0s linear infinite reverse;
+}
+
+.wakeup-ring-center {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c9a84c;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation: wakeup-pulse 1.4s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(201, 168, 76, 0.7);
+}
+
+@keyframes wakeup-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Status text ── */
+.wakeup-status {
+  font-family: 'Cormorant Garamond', 'Georgia', serif;
+  font-size: 1.15rem;
+  color: #e8d5a3;
+  letter-spacing: 0.05em;
+  margin: 0;
+  min-height: 1.6em;
+}
+
+.wakeup-dots {
+  display: inline-block;
+  width: 1.5em;
+  text-align: left;
+}
+
+.wakeup-sub {
+  font-size: 0.8rem;
+  color: #7a6230;
+  letter-spacing: 0.04em;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+}
+
+.wakeup-retry {
+  color: #9a7d3a;
+}
+
+/* ── Progress bar ── */
+.wakeup-progress-track {
+  width: min(320px, 80vw);
+  height: 2px;
+  background: rgba(201, 168, 76, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.wakeup-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5e1a, #c9a84c, #f5e6c0);
+  border-radius: 2px;
+  transition: width 1s linear;
+  box-shadow: 0 0 8px rgba(201, 168, 76, 0.5);
+}
+
+/* ── Bottom notice ── */
+.wakeup-notice {
+  font-size: 0.72rem;
+  color: #4a3a1a;
+  max-width: 280px;
+  line-height: 1.5;
+  margin: 4px 0 0;
+  font-family: 'Inter', sans-serif;
+}
