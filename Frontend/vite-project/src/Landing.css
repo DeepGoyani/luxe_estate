@@ -36,16 +36,22 @@
   gap: 20px;
 }
 
-.nav-links button {
+.nav-links button,
+.nav-links a,
+.nav-links .nav-btn {
   font-size: 16px;
+  font-family: inherit;
   border: none;
   background: none; 
   cursor: pointer;
   color: #4b3b4d; /* Darker shade for text */
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.nav-links button:hover {
+.nav-links button:hover,
+.nav-links a:hover,
+.nav-links .nav-btn:hover {
   color: #2c4965; /* Unique hover color */
 }
 
@@ -1631,18 +1637,24 @@ body {
 }
 
 .nav-links button,
+.nav-links a,
+.nav-links .nav-btn,
 .dropdown button {
   font-size: 16px;
+  font-family: inherit;
   border: none;
   background: none;
   cursor: pointer;
   color: var(--dark);
+  text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 1px;
   transition: color 0.3s ease;
 }
 
 .nav-links button:hover,
+.nav-links a:hover,
+.nav-links .nav-btn:hover,
 .dropdown button:hover {
   color: var(--accent);
 }

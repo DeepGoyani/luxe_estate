@@ -70,7 +70,7 @@ const HeaderNavbar = () => {
           <Link to="/women" className="nav-btn">
             {t('Shop Women')}
           </Link>
-          <Link to="/contactus" className="nav-btn" style={{ textDecoration: 'none', color: 'inherit' }}>
+          <Link to="/contactus" className="nav-btn">
             {t('Contact Us')}
           </Link>
         </div>
